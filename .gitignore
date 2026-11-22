@@ -1,0 +1,4 @@
+# General
+.vscode/
+__pycache__/
+*.db
