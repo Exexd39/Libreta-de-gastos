@@ -24,7 +24,16 @@ def menu():
                     
                 case 2:
                     print("====== LISTA DE GASTOS ======")
-                    listar_gastos()
+                    lista_gastos = listar_gastos()
+                    if not lista_gastos:
+                        print("No hay gastos que mostrar jeje")
+                        print("============")
+                        continue
+                        
+                    contador = 0
+                    for contador, gasto in enumerate(lista_gastos, start=1):
+                        contador += 1
+                        print(f"Gasto N°{contador}: {gasto}")
                 case 3:
                     print("====== TOTAL GASTADO ======")
                     total_ex = suma_gastos()

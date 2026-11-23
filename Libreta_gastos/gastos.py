@@ -27,10 +27,9 @@ def agregar_gasto(descripcion: str, monto: float):
         conexion.commit()
 
 def listar_gastos():
-    contador = 0
-    for a in cursor.execute("SELECT * FROM gastos"):
-        contador += 1
-        print(f"Gasto N°{contador}: {a}")
+    cursor.execute("SELECT * FROM gastos")
+    lista_total = cursor.fetchall()
+    return lista_total
 
 def suma_gastos():
     cursor.execute("SELECT SUM(monto) FROM gastos")
