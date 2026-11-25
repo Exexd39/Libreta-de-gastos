@@ -17,14 +17,12 @@ cursor.execute("""
 """)
 
 def agregar_gasto(descripcion: str, monto: float):
-    if descripcion is None or monto is None:
-        print("Aca no hay datos validos / ocurrio un error")
-    else:
-        cursor.execute(
-            "INSERT INTO gastos (descripcion, monto, fecha) VALUES (?, ?, ?)",
-            (descripcion, monto, date.today().isoformat())
-        )
-        conexion.commit()
+    agregar_resultado = cursor.execute(
+        "INSERT INTO gastos (descripcion, monto, fecha) VALUES (?, ?, ?)",
+        (descripcion, monto, date.today().isoformat())
+    )
+    conexion.commit()
+    return agregar_resultado
 
 def listar_gastos():
     cursor.execute("SELECT * FROM gastos")
