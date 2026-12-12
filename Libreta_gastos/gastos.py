@@ -22,7 +22,8 @@ def agregar_gasto(descripcion: str, monto: float):
         (descripcion, monto, date.today().isoformat())
     )
     conexion.commit()
-    return agregar_resultado
+    
+    return agregar_resultado.lastrowid
 
 def listar_gastos():
     cursor.execute("SELECT * FROM gastos")

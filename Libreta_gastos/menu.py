@@ -16,7 +16,7 @@ def menu():
                         if not ingre_descr.isdigit():
                             print("Ahora ingresa el monto del gasto: ")
                             ingre_monto = int(input())
-                            agregar_gasto(ingre_descr, ingre_monto)
+                            print(f"Dato guardado con exito: {agregar_gasto(ingre_descr, ingre_monto)}")
                         else:
                             print("La descripcion debes ingresar letras, no numeros")
                     except ValueError:
