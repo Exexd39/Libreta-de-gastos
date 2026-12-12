@@ -1,21 +1,23 @@
 import sqlite3
 from datetime import date
+from pathlib import Path
 
-# conexion a BD o creacion del archivo
-conexion = sqlite3.connect("gastos.db")
 
-# Creamos la tabla
-cursor = conexion.cursor()
-
-cursor.execute("""
+def conectar():
+    p = Path(__file__).parent / "gastos.db"
+    conexion2 = sqlite3.connect(p)
+    conexion2.execute("""
     CREATE TABLE IF NOT EXISTS gastos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         descripcion TEXT NOT NULL,
         monto REAL NOT NULL,
         fecha TEXT NOT NULL
     )
-""")
-
+    """)
+    return conexion2
+    
+conectar()
+"""
 def agregar_gasto(descripcion: str, monto: float):
     agregar_resultado = cursor.execute(
         "INSERT INTO gastos (descripcion, monto, fecha) VALUES (?, ?, ?)",
@@ -34,3 +36,4 @@ def suma_gastos():
     cursor.execute("SELECT SUM(monto) FROM gastos")
     total = cursor.fetchone()
     return total[0]
+"""
