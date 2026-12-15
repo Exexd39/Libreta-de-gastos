@@ -27,17 +27,16 @@ def agregar_gasto(descripcion: str, monto: float):
     con.close()
     return id_agregar_R
 
-    
-    
-
-"""
 def listar_gastos():
-    cursor.execute("SELECT * FROM gastos")
+    con = conectar()
+    cursor = con.execute("SELECT * FROM gastos")
     lista_total = cursor.fetchall()
+    con.close()
     return lista_total
 
 def suma_gastos():
-    cursor.execute("SELECT SUM(monto) FROM gastos")
+    con = conectar()
+    cursor = con.execute("SELECT SUM(monto) FROM gastos")
     total = cursor.fetchone()
+    con.close()
     return total[0]
-"""

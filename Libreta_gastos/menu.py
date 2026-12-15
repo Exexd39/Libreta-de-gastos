@@ -1,7 +1,7 @@
 from gastos import agregar_gasto
-#from gastos import listar_gastos
-#from gastos import suma_gastos
-#from gastos import conexion
+from gastos import listar_gastos
+from gastos import suma_gastos
+from gastos import conectar
 
 def menu():
     while True:
