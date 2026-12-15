@@ -1,7 +1,7 @@
 from gastos import agregar_gasto
-from gastos import listar_gastos
-from gastos import suma_gastos
-from gastos import conexion
+#from gastos import listar_gastos
+#from gastos import suma_gastos
+#from gastos import conexion
 
 def menu():
     while True:
@@ -40,7 +40,7 @@ def menu():
                     else:
                         print(total_ex)
                 case 4:
-                    conexion.close()
+                    #conexion.close()
                     print("Saliendo del programa...")
                     break
                 case _:

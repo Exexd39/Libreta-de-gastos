@@ -16,17 +16,21 @@ def conectar():
     """)
     return conexion2
     
-conectar()
-"""
 def agregar_gasto(descripcion: str, monto: float):
-    agregar_resultado = cursor.execute(
+    con = conectar()
+    agregar_resultado = con.execute(
         "INSERT INTO gastos (descripcion, monto, fecha) VALUES (?, ?, ?)",
         (descripcion, monto, date.today().isoformat())
     )
-    conexion.commit()
-    
-    return agregar_resultado.lastrowid
+    con.commit()
+    id_agregar_R = agregar_resultado.lastrowid
+    con.close()
+    return id_agregar_R
 
+    
+    
+
+"""
 def listar_gastos():
     cursor.execute("SELECT * FROM gastos")
     lista_total = cursor.fetchall()
